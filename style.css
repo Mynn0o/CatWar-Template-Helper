@@ -1,0 +1,135 @@
+:host { all: initial; position: relative; z-index: 2147483000; font-family: Arial, sans-serif; color: #242424; }
+:host * { box-sizing: border-box; }
+:host button, :host input, :host textarea, :host select { font: inherit; }
+:host button { cursor: pointer; }
+:host .launcher-wrap { display:none; z-index:2147483000; }
+:host .launcher { border:0; border-radius:18px; padding:9px 14px; color:#fff; background:#6045a5; box-shadow:0 3px 12px #0003; font-size:13px; font-weight:700; }
+:host .panel { position:fixed; z-index:2147483001; right:18px; bottom:18px; width:min(390px,calc(100vw - 24px)); max-height:min(680px,calc(100vh - 36px)); background:#fff; color:#292633; border:1px solid #ddd7eb; border-radius:14px; box-shadow:0 12px 45px #20143b38; display:flex; flex-direction:column; overflow:hidden; }
+:host .panel.hidden, :host .hidden { display:none !important; }
+:host .panel.sidebar { right:0; top:0; bottom:0; width:min(410px,92vw); max-height:100vh; border-radius:0; }
+:host .topbar { display:flex; align-items:center; justify-content:space-between; padding:13px 15px; background:#f5f1fb; border-bottom:1px solid #e8e1f1; }
+:host .brand { display:flex; align-items:center; gap:10px; }
+:host .brand b { display:block; font-size:14px; }
+:host .brand small { display:block; color:#82798e; font-size:11px; margin-top:3px; }
+:host .brand-mark { display:grid; place-items:center; width:31px; height:31px; border-radius:10px; color:#fff; background:#6045a5; font-weight:bold; }
+:host .head-actions { display:flex; gap:5px; }
+:host .icon-btn { border:0; background:transparent; color:#655b73; font-size:20px; width:30px; height:30px; border-radius:7px; }
+:host .icon-btn:hover { background:#e9e1f4; }
+:host .main-view { padding:12px; overflow:auto; min-height:0; }
+:host .toolbar { display:flex; gap:7px; }
+:host input, :host textarea, :host select { width:100%; min-width:0; border:1px solid #ded8e8; border-radius:8px; padding:9px 10px; background:#fff; color:#292633; outline:none; font-size:13px; }
+:host input:focus, :host textarea:focus, :host select:focus { border-color:#8065bd; box-shadow:0 0 0 2px #8065bd20; }
+:host .fav-filter { border:1px solid #ded8e8; background:#fff; border-radius:8px; width:39px; color:#786b8b; font-size:19px; }
+:host .fav-filter.selected { color:#b47a00; background:#fff8df; }
+:host .categories { display:flex; flex-wrap:wrap; gap:5px; margin:11px 0; }
+:host .category-chip { border:1px solid #e3deeb; border-radius:15px; padding:5px 9px; color:#625a6e; background:#fff; font-size:11px; }
+:host .category-chip.active { color:#fff; border-color:#6045a5; background:#6045a5; }
+:host .list-heading { display:flex; justify-content:space-between; align-items:center; font-size:13px; margin:4px 1px 8px; }
+:host .count { color:#91889c; font-size:11px; }
+:host .template-list { display:flex; flex-direction:column; gap:8px; overflow:auto; }
+:host .template-card { border:1px solid #e8e3ee; border-radius:10px; padding:10px; background:#fff; }
+:host .card-title { display:flex; justify-content:space-between; gap:8px; align-items:center; font-size:13px; }
+:host .star-btn { border:0; background:transparent; color:#a59aaf; font-size:19px; padding:0 3px; }
+:host .star-btn.on { color:#d59a19; }
+:host .card-body { color:#777080; font-size:12px; line-height:1.45; white-space:pre-wrap; overflow-wrap:anywhere; margin:7px 0 9px; }
+:host .card-actions { display:flex; justify-content:flex-end; gap:6px; }
+:host .card-actions button, :host .secondary { border:1px solid #ded8e8; border-radius:7px; background:#fff; color:#5f536f; padding:6px 9px; font-size:11px; }
+:host .card-actions .insert-btn, :host .save-btn { background:#6045a5; color:#fff; border:1px solid #6045a5; }
+:host .add-btn { width:100%; margin-top:10px; border:1px dashed #a99ac2; background:#f8f5fc; color:#6045a5; padding:10px; border-radius:9px; font-weight:600; font-size:12px; }
+:host footer { text-align:center; color:#a39baa; font-size:10px; padding:10px 0 1px; }
+:host .empty { color:#93899d; text-align:center; padding:25px 10px; font-size:12px; }
+:host .settings-view { padding:16px; overflow:auto; }
+:host .view-title { font-weight:700; font-size:15px; margin-bottom:13px; }
+:host .setting-label, :host .editor label { display:block; color:#61586c; font-size:12px; margin-bottom:12px; }
+:host .setting-label select, :host .editor input, :host .editor select, :host .editor textarea { display:block; margin-top:6px; }
+:host .hint { color:#8d8498; font-size:11px; line-height:1.45; }
+:host .settings-buttons { display:flex; gap:7px; margin:14px 0; }
+:host .settings-buttons button { flex:1; }
+:host .back-btn { width:100%; }
+:host .editor { border-top:1px solid #eee8f3; margin-top:10px; padding-top:12px; }
+:host .editor textarea { resize:vertical; min-height:120px; }
+:host .editor-actions { display:flex; gap:7px; }
+:host .editor-actions button { flex:1; padding:9px; border-radius:8px; border:1px solid #6045a5; font-size:12px; }
+:host .cancel-btn { border-color:#ded8e8 !important; }
+:host .toast { position:fixed; z-index:2147483002; left:50%; bottom:22px; transform:translate(-50%,15px); opacity:0; pointer-events:none; padding:9px 14px; border-radius:9px; background:#292333; color:white; font-size:12px; transition:.2s; box-shadow:0 4px 18px #0003; }
+:host .toast.show { opacity:1; transform:translate(-50%,0); }
+@media (max-width:520px) {
+  :host .panel { right:8px; bottom:8px; width:calc(100vw - 16px); max-height:calc(100vh - 16px); }
+  :host .panel.sidebar { right:0; bottom:0; width:94vw; }
+}
+
+
+/* Inline quick-template dock: mounted immediately before CatWar recipient field. */
+:host(.cath-inline-mounted) {
+  display:block !important;
+  width:100% !important;
+  position:relative !important;
+  z-index:2147483000 !important;
+  color:var(--cath-fg, #292633);
+}
+:host {
+  --cath-bg:#f4f1fa;
+  --cath-fg:#292633;
+  --cath-border:#c9c1d4;
+  --cath-accent:#7655b5;
+}
+:host .inline-dock {
+  display:block;
+  width:100%;
+  margin:0 0 5px 0;
+  padding:6px 8px;
+  color:var(--cath-fg);
+  background:var(--cath-bg);
+  border:1px solid var(--cath-border);
+  border-radius:8px;
+  font:inherit;
+  box-sizing:border-box;
+}
+:host .dock-head { display:flex; align-items:center; gap:8px; min-height:24px; }
+:host .dock-head b { font-size:12px; color:var(--cath-fg); }
+:host .dock-caption { font-size:10px; opacity:.65; }
+:host .dock-open {
+  margin-left:auto; border:0; border-radius:12px; padding:4px 9px;
+  color:#fff; background:var(--cath-accent); font-size:10px; cursor:pointer;
+}
+:host .dock-chips { display:flex; flex-wrap:wrap; gap:5px; margin-top:5px; }
+:host .dock-chip, :host .dock-create {
+  max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  border:1px solid var(--cath-border); border-radius:12px; padding:4px 9px;
+  color:var(--cath-fg); background:transparent; font-size:11px; cursor:pointer;
+}
+:host .dock-chip:hover, :host .dock-create:hover { border-color:var(--cath-accent); }
+:host .dock-more { align-self:center; font-size:10px; opacity:.7; }
+:host .panel { background:var(--cath-bg); color:var(--cath-fg); border-color:var(--cath-border); }
+:host .topbar { background:color-mix(in srgb, var(--cath-bg) 88%, var(--cath-accent)); border-color:var(--cath-border); }
+:host .brand-mark, :host .card-actions .insert-btn, :host .save-btn,
+:host .category-chip.active, :host .launcher { background:var(--cath-accent); border-color:var(--cath-accent); }
+:host .template-card, :host input, :host textarea, :host select,
+:host .fav-filter, :host .category-chip, :host .card-actions button, :host .secondary {
+  background:color-mix(in srgb, var(--cath-bg) 94%, var(--cath-fg));
+  color:var(--cath-fg);
+  border-color:var(--cath-border);
+}
+:host .card-body, :host .hint, :host footer, :host .empty { color:var(--cath-muted, var(--cath-fg)); }
+
+
+/* Variable insertion controls in the template editor */
+:host .variable-toolbar {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-top:7px;
+}
+:host .variable-btn {
+  border:1px solid var(--cath-border);
+  border-radius:7px;
+  padding:6px 10px;
+  color:var(--cath-fg);
+  background:color-mix(in srgb, var(--cath-bg) 90%, var(--cath-accent));
+  font-size:11px;
+  cursor:pointer;
+}
+:host .variable-btn:hover {
+  border-color:var(--cath-accent);
+  background:color-mix(in srgb, var(--cath-bg) 78%, var(--cath-accent));
+}

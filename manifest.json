@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "CatWar Template Helper",
+  "version": "1.0.0",
+  "description": "Локальный менеджер шаблонов для личных сообщений CatWar.",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://catwar.net/ls*",
+    "https://catwar.su/ls*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://catwar.net/ls*",
+        "https://catwar.su/ls*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "style.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "style.css"
+      ],
+      "matches": [
+        "https://catwar.net/*",
+        "https://catwar.su/*"
+      ]
+    }
+  ]
+}
